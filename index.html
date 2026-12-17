@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>San Sats — Китайская астрология по-русски</title><style>:root{--p:#59358c;--o:#ed7950;--bg:#faf8fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#292239;font:16px/1.55 system-ui,sans-serif}header{background:var(--p);color:white;padding:36px 22px 30px}header>div,main{max-width:1080px;margin:auto}h1{font-size:clamp(35px,7vw,65px);line-height:1;margin:15px 0}header small{letter-spacing:2px;color:#ffd2bc}header p{max-width:680px;margin-bottom:0}main{padding:24px 16px 50px}input,select,button{font:inherit;border:1px solid #ded5e9;border-radius:12px;padding:12px;background:white;color:#39265a}input{width:100%;margin-bottom:12px}select{max-width:100%}.filters{display:flex;flex-wrap:wrap;gap:8px}.filters button{cursor:pointer}.filters button.active{background:var(--p);color:white;border-color:var(--p)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:13px}.star{background:white;border:1px solid #e8e0ef;border-radius:16px;padding:17px;border-top:4px solid var(--o);break-inside:avoid}.star.good{border-top-color:#409578}.star.bad{border-top-color:#b65a69}.star.unknown{border-top-color:#8f879b}.head{display:flex;justify-content:space-between;align-items:center;gap:8px}.han{font-size:36px;font-weight:600;color:var(--p);line-height:1.2}.tag{font-size:12px;background:#f2ecf8;border-radius:20px;padding:4px 9px;white-space:nowrap}h2{font-size:19px;margin:12px 0 2px}.en{font-size:13px;color:#746982}.cat{font-size:12px;color:#80513d;margin-top:8px}details{margin-top:12px;border-top:1px solid #eee6f3;padding-top:9px}summary{cursor:pointer;color:var(--p);font-weight:600;font-size:14px}a{color:var(--p)}.note{background:#f0e9f8;padding:16px;border-radius:12px;margin:16px 0}.muted{color:#746982;font-size:13px}footer{margin-top:32px;border-top:1px solid #ded5e9;padding-top:20px}button:hover,summary:hover{filter:brightness(.9)}@media print{header{background:white;color:#39265a;padding:0}header small{color:#59358c}.filters,.toolbar,input,.print{display:none}.grid{grid-template-columns:repeat(2,1fr)}body{background:white}main{padding:0}.star{padding:10px}details{display:none}}</style><header><div><small>КИТАЙСКАЯ АСТРОЛОГИЯ ПО-РУССКИ</small><h1>神煞 · San Sats</h1><p>Символические звёзды — справочник для изучения Ба-цзы и годовых прогнозов.</p></div></header><main><input id="q" placeholder="Поиск: 紫微, Polar star, благородный…" aria-label="Поиск звёзд"><div class="filters" id="filters"></div><div class="toolbar"><select id="cat" aria-label="Сфера влияния"></select><select id="sort" aria-label="Сортировка"><option value="original">Порядок конспекта</option><option value="name">По русскому названию</option></select><button class="print" onclick="window.print()">Печать / PDF</button><span id="count" class="muted" aria-live="polite"></span></div><div class="grid" id="grid"></div><footer><h2>Источники и методика</h2><p>Это предварительный учебный справочник по 60 названиям из конспекта. Значения и статусы — рабочая систематизация предыдущего разбора, не индивидуально проверенные цитаты. Одноимённые годовые и натальные звёзды могут рассчитываться по-разному.</p><p><a href="https://zh.wikisource.org/wiki/三命通會">三命通會 — Сань Мин Тун Хуэй</a> · <a href="https://zh.wikisource.org/wiki/星學大成_(四庫全書本)">星學大成 — Син Сюэ Да Чэн</a> · <a href="https://zh.wikisource.org/wiki/欽定協紀辨方書_(四庫全書本)">協紀辨方書 — Се Цзи Бянь Фан Шу</a></p><p class="muted">Традиционные астрологические интерпретации не являются научно подтверждёнными прогнозами. Названия болезней и траура не предсказывают диагноз или смерть. Формулы расчёта не включены.</p></footer></main><script>
+const raw=`紫微|Zǐ wēi|Polar star|Императорская звезда|good|Защита|Покровительство, авторитет, поддержка влиятельных людей.
+龍德|Lóng dé|Dragon blessing|Добродетель Дракона|good|Защита|Помощь, преодоление препятствий.
+紅鸞|Hóng luán|Opposite sex helping you|Красный феникс|good|Отношения|Симпатия, брак, романтические связи, помощь противоположного пола.
+天喜|Tiān xǐ|Heaven joy|Небесная радость|good|Отношения|Радостные события, торжества.
+太陽|Tài yáng|Yang blessing|Солнце|good|Помощники|Мужское покровительство, публичность, признание.
+太陰|Tài yīn|Yin blessing|Луна|good|Помощники|Женское покровительство, скрытая поддержка.
+天德|Tiān dé|Heaven blessing|Небесная добродетель|good|Защита|Смягчение трудностей, милосердие.
+月德|Yuè dé|Moon blessing|Лунная добродетель|good|Защита|Помощь, примирение, разрешение конфликтов.
+玉堂|Yù táng|Jade hall|Нефритовый зал|good|Помощники|Покровительство, почёт, признание.
+歲合|Suì hé|Combine to year leader|Слияние с годом|good|Отношения|Сотрудничество, соглашения.
+歲駕|Suì jià|Year leader|Колесница года|good|Карьера|Продвижение, статус, ответственность.
+將星|Jiāng xīng|Leading star|Генеральская звезда|good|Карьера|Управление, командование, авторитет; зависит от поддержки карты.
+福星|Fú xīng|Fortune star|Звезда благополучия|good|Защита|Достаток, комфорт, благоприятные обстоятельства.
+天解|Tiān jiě|Heaven solution|Небесное разрешение|good|Защита|Выход из сложной ситуации.
+地解|Dì jiě|Earth solution|Земное разрешение|good|Защита|Устранение практических препятствий.
+太歲|Tài suì|Grand duke|Великий князь года|mixed|Перемены|Управляющая энергия года, усиление ответственности и событий.
+八座|Bā zuò|Female helping you|Восемь престолов|good|Помощники|Почёт, статус; помощь женщины — терминология школы.
+三台|Sān tái|Three stages|Три ступени|good|Карьера|Постепенное продвижение.
+文昌|Wén chāng|Scholar star|Звезда учёности|good|Интеллект|Учёба, литература, экзамены.
+華蓋|Huá gài|Clever but lonely|Императорский балдахин|mixed|Интеллект|Талант, искусство, метафизика, самостоятельность и одиночество.
+扳鞍|Bān ān|Saddle|Седло|mixed|Перемены|Подготовка к движению, смене положения. Встречается написание 攀鞍.
+驛馬|Yì mǎ|Racing horse|Путешествующая лошадь|mixed|Перемены|Поездки, переезд, смена работы.
+欄干|Lán gān|Hurdle|Препятствие|bad|Препятствия|Задержки, преграды.
+陌越|Mò yuè|Overdoing|Мо Юэ|mixed|Перемены|Новое окружение, адаптация; трактовка требует проверки.
+直符|Zhí fú|Direct charm|Прямой талисман|unknown|Препятствия|Предварительно: ограничения и давление обстоятельств. Требуется уточнение системы.
+官符|Guān fú|Government charm|Чиновничий талисман|bad|Конфликты|Споры, официальные разбирательства.
+白虎|Bái hǔ|White tiger|Белый тигр|bad|Здоровье|Конфликтность, традиционная символика физических рисков.
+五鬼|Wǔ guǐ|Five ghosts|Пять духов|bad|Конфликты|Интриги, обман, беспокойство.
+小耗|Xiǎo hào|Little draining|Малое истощение|bad|Финансы|Небольшие расходы и потери ресурсов.
+大耗|Dà hào|Big draining|Большое истощение|bad|Финансы|Крупные расходы, истощение ресурсов.
+歲破|Suì pò|Crash to Grand duke|Разрушитель года|bad|Перемены|Столкновение с годом, нарушение стабильности.
+死符|Sǐ fú|Death charm|Талисман смерти|bad|Здоровье|Традиционная символика ослабления и застоя; не прогноз смерти.
+伏屍|Fú shī|Dead body|Скрытое тело|bad|Здоровье|Скрытые неблагоприятные процессы; не прогноз смерти.
+吊客|Diào kè|Funeral guest|Траурный гость|bad|Семья|Печальные новости, переживания за близких.
+喪門|Sāng mén|Funeral door|Врата траура|bad|Семья|Семейные переживания, расставания.
+披麻|Pī má|Mourning|Траурное одеяние|bad|Семья|Семейные заботы, скорбь.
+劍鋒|Jiàn fēng|Sharp blade|Острие меча|bad|Здоровье|Острые конфликты, символика порезов и металла.
+勾絞|Gōu jiǎo|Hooked and strangled|Крючок и петля|bad|Конфликты|Запутанные обстоятельства, споры.
+貫索|Guàn suǒ|Tied up|Связывающие путы|bad|Конфликты|Ограничение свободы, зависимость, обязательства.
+浮沉|Fú chén|Ups and downs|Взлёты и падения|bad|Перемены|Колебания положения, нестабильность.
+暴敗|Bào bài|Sudden failure|Внезапное поражение|bad|Препятствия|Неожиданные неудачи, потеря достигнутого.
+天厄|Tiān è|Heaven disaster|Небесное бедствие|bad|Препятствия|Непредвиденные препятствия.
+天狗|Tiān gǒu|Heaven dog|Небесная собака|bad|Здоровье|Неожиданные неприятности, конфликты.
+飛廉|Fēi lián|Flying curtain|Фэй Лянь|bad|Здоровье|Быстро развивающиеся неприятности.
+病符|Bìng fú|Sickness charm|Талисман болезни|bad|Здоровье|Традиционная тема утомляемости и ослабления; не диагноз.
+晦氣|Huì qì|Unlucky chi|Неблагоприятная Ци|bad|Препятствия|Недопонимание, неясность ситуации.
+捲舌|Juǎn shé|Rolling tongue|Свёрнутый язык|bad|Конфликты|Сплетни, словесные конфликты.
+破碎|Pò suì|Broken in pieces|Раздробление|bad|Препятствия|Поломки, срыв договорённостей.
+咸池|Xián chí|Salacious pool|Цветок персика|mixed|Отношения|Привлекательность, популярность, соблазны. В классике преимущественно неблагоприятна.
+指背|Zhǐ bèi|A pointing finger|Указующий в спину|bad|Конфликты|Критика, сплетни за спиной.
+孤辰|Gū chén|Lonely star|Звезда одиночества|bad|Отношения|Самостоятельность, отчуждение.
+寡宿|Guǎ sù|Sleep alone|Одинокое ложе|bad|Отношения|Эмоциональная дистанция, одиночество.
+劫殺|Jié shā|Robbery and kill|Звезда грабежа|mixed|Финансы|Внешние потери, конкуренция; в полезном контексте — решительность. Также 劫煞.
+亡神|Wáng shén|Forgetful|Дух утраты|mixed|Интеллект|Внутренние потери, рассеянность; условно — стратегическое мышление.
+災煞|Zāi shà|Disaster sat|Ша бедствий|bad|Препятствия|Внешние неблагоприятные обстоятельства.
+地煞|Dì shà|Earth sat|Земное Ша|bad|Препятствия|Материальные препятствия; требует сверки метода.
+歲煞|Suì shà|Year sat|Годовое Ша|bad|Препятствия|Ограничения, связанные с годом.
+天哭|Tiān kū|Heaven cries|Небесный плач|bad|Семья|Печаль, эмоциональное напряжение.
+黃幡|Huáng fān|Yellow flag|Жёлтое знамя|bad|Препятствия|Застой, календарные ограничения.
+披頭|Pī tóu|Messy hair|Распущенные волосы|bad|Семья|Беспокойство, семейные переживания.`;
+const data=raw.split('\n').map(l=>l.split('|'));const labels={all:'Все',good:'Благоприятные',mixed:'Двойственные',bad:'Неблагоприятные',unknown:'Не уточнено'};let status='all';const $=id=>document.getElementById(id);for(const [k,v] of Object.entries(labels)){let b=document.createElement('button');b.textContent=v;b.dataset.key=k;b.onclick=()=>{status=k;render()};$('filters').append(b)}$('cat').innerHTML='<option value="">Все сферы</option>'+[...new Set(data.map(s=>s[5]))].sort().map(c=>`<option>${c}</option>`).join('');const classical=new Set(['華蓋','將星','驛馬','咸池','劫殺','亡神']);function render(){const q=$('q').value.trim().toLowerCase();let rows=data.filter(s=>(status==='all'||s[4]===status)&&(!$('cat').value||s[5]===$('cat').value)&&s.join(' ').toLowerCase().includes(q));if($('sort').value==='name')rows.sort((a,b)=>a[3].localeCompare(b[3],'ru'));$('count').textContent=`Показано ${rows.length} из ${data.length}`;document.querySelectorAll('#filters button').forEach(b=>{b.classList.toggle('active',b.dataset.key===status);b.setAttribute('aria-pressed',b.dataset.key===status)});$('grid').innerHTML=rows.map(s=>`<article class="star ${s[4]}"><div class="head"><span class="han">${s[0]}</span><span class="tag">${labels[s[4]]}</span></div><div class="muted">${s[1]}</div><h2>${s[3]}</h2><div class="en">${s[2]}</div><div class="cat">${s[5]}</div><p>${s[6]}</p><details><summary>Источник и примечание</summary><p class="muted">${classical.has(s[0])?'Для сверки: натальные трактовки в 三命通會. Не подтверждает автоматически годовую формулу.':'Рабочая трактовка из предыдущего разбора; отдельная цитата пока не сверена.'}</p><a href="https://zh.wikisource.org/wiki/Special:Search?search=${encodeURIComponent(s[0])}" target="_blank" rel="noopener">Поиск иероглифов в китайских текстах</a></details></article>`).join('')||'<p>Ничего не найдено. Измените поиск или фильтры.</p>'}['q','cat','sort'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',render));render();</script></html>
